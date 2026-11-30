@@ -10,6 +10,14 @@ Batch jobs report publications, runs, schema changes and check results through o
 
 Keep the catalog, current asset state and incident lifecycle queryable in PostgreSQL. Retain detailed event history for a configurable period, initially 30 days. The dashboard reads indexed current state and uses time-bounded history queries. The initial processor can run alongside the API. Where bursts or outage buffering justify the cost, put Kafka behind the ingestion API and scale workers independently. Measure oldest unprocessed event age and time from producer failure to dashboard visibility.
 
+## Reporting scope and compute budget
+
+Source systems execute jobs and evaluate the quality of their datasets. The platform accepts status evidence from senders such as Airflow, streaming jobs and cloud logging sinks. It validates and deduplicates the metadata it stores, records its source and timing, and exposes ingestion delays. Source-data scans, profiling and quality-check execution belong to the producing system.
+
+For each asset and data interval, display run status, publication evidence and externally reported quality-check results independently. For example, if Airflow reports success and no publication or check result has arrived, show “Run succeeded,” “No publication reported” and “No check result received.” A later check result updates its own field. Show its source and timestamp so users can trace the claim.
+
+Embedded Apache Superset charts should use read-only reporting views with bounded queries over stored metadata. Counting reported failures by hour and selecting the latest publication are in scope. Size compute using metadata event volume, retention and dashboard query load. A source job scanning ten terabytes can produce just a few status events.
+
 ## Sizing, availability and cost
 
 The storage planner accepts peak and average events per second, event size, asset skew, retention, dashboard concurrency, lineage depth, visibility targets, recovery targets and budget. Before deployment it estimates demand; after deployment it can use observed traffic. Replay burst writes, retries and backfills alongside current-state, history and cross-team lineage queries. Report the smallest tested setup meeting the targets, assumptions, headroom, cost per million retained events for the specified retention period, monthly compute/storage/replica/backup costs, and retest triggers. For example, 100,000 runs per hour at ten events per run average about 278 events per second; a synchronized one-minute burst reaches about 16,700 per second.
