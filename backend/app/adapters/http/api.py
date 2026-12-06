@@ -49,7 +49,7 @@ def _status(error: DomainError) -> int:
 
 
 def create_http_app(h: Handlers, frontend_dist: Optional[Path] = None) -> FastAPI:
-    app = FastAPI(title="Signal Observability POC", version="1.0.0",
+    app = FastAPI(title="Signal Observability POC", version="1.1.0",
                   description="Local demo: fixed clock, SQLite persistence, no live connectors or authentication.")
 
     @app.exception_handler(DomainError)
