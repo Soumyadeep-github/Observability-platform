@@ -1,0 +1,537 @@
+{
+  "body": {
+    "assets": [
+      {
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          },
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "FAIL",
+            "value": "124 invalid rows · 0.4%"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "nullable": false,
+            "type": "STRING"
+          },
+          {
+            "name": "created_at",
+            "nullable": false,
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "amount",
+            "nullable": true,
+            "type": "NUMERIC"
+          },
+          {
+            "name": "region",
+            "nullable": true,
+            "type": "STRING"
+          }
+        ],
+        "description": "Order-level revenue and payment facts. Feeds daily revenue and the executive dashboard.",
+        "freshnessMinutes": 60,
+        "health": "critical",
+        "id": "orders",
+        "lineageCoverage": "declared",
+        "monitorAvailable": true,
+        "name": "fct_orders",
+        "namespace": "analytics.commerce",
+        "owner": "Commerce",
+        "publishedAt": "2026-11-01T10:18:00.000Z",
+        "rows": "2.4M",
+        "source": "BigQuery",
+        "upstream": []
+      },
+      {
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          },
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "PASS",
+            "value": "0 invalid rows"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "nullable": false,
+            "type": "STRING"
+          },
+          {
+            "name": "created_at",
+            "nullable": false,
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "amount",
+            "nullable": true,
+            "type": "NUMERIC"
+          },
+          {
+            "name": "region",
+            "nullable": true,
+            "type": "STRING"
+          }
+        ],
+        "description": "Daily aggregated revenue by market and channel.",
+        "freshnessMinutes": 60,
+        "health": "critical",
+        "id": "revenue",
+        "lineageCoverage": "declared",
+        "monitorAvailable": true,
+        "name": "daily_revenue",
+        "namespace": "analytics.finance",
+        "owner": "Finance",
+        "publishedAt": "2026-11-01T10:25:00.000Z",
+        "rows": "18.2K",
+        "source": "BigQuery",
+        "upstream": [
+          "orders"
+        ]
+      },
+      {
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          },
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "PASS",
+            "value": "0 invalid rows"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "nullable": false,
+            "type": "STRING"
+          },
+          {
+            "name": "created_at",
+            "nullable": false,
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "amount",
+            "nullable": true,
+            "type": "NUMERIC"
+          },
+          {
+            "name": "region",
+            "nullable": true,
+            "type": "STRING"
+          }
+        ],
+        "description": "Customer profiles and lifecycle attributes.",
+        "freshnessMinutes": 120,
+        "health": "healthy",
+        "id": "customers",
+        "lineageCoverage": "declared",
+        "monitorAvailable": true,
+        "name": "dim_customers",
+        "namespace": "analytics.core",
+        "owner": "Growth",
+        "publishedAt": "2026-11-01T11:48:00.000Z",
+        "rows": "846K",
+        "source": "BigQuery",
+        "upstream": []
+      },
+      {
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          },
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "PASS",
+            "value": "0 invalid rows"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "nullable": false,
+            "type": "STRING"
+          },
+          {
+            "name": "created_at",
+            "nullable": false,
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "amount",
+            "nullable": true,
+            "type": "NUMERIC"
+          },
+          {
+            "name": "region",
+            "nullable": true,
+            "type": "STRING"
+          }
+        ],
+        "description": "Checkout events from the production event stream.",
+        "freshnessMinutes": 5,
+        "health": "healthy",
+        "id": "events",
+        "lineageCoverage": "declared",
+        "monitorAvailable": true,
+        "name": "checkout_events",
+        "namespace": "streaming.production",
+        "owner": "Commerce",
+        "publishedAt": "2026-11-01T11:59:00.000Z",
+        "rows": "12.8M",
+        "source": "Kafka",
+        "upstream": []
+      },
+      {
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          },
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "PASS",
+            "value": "0 invalid rows"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "nullable": false,
+            "type": "STRING"
+          },
+          {
+            "name": "created_at",
+            "nullable": false,
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "amount",
+            "nullable": true,
+            "type": "NUMERIC"
+          },
+          {
+            "name": "region",
+            "nullable": true,
+            "type": "STRING"
+          }
+        ],
+        "description": "Committed payment transactions from the operational store.",
+        "freshnessMinutes": 30,
+        "health": "healthy",
+        "id": "payments",
+        "lineageCoverage": "declared",
+        "monitorAvailable": true,
+        "name": "payments",
+        "namespace": "operational.public",
+        "owner": "Payments",
+        "publishedAt": "2026-11-01T11:51:00.000Z",
+        "rows": "3.1M",
+        "source": "PostgreSQL",
+        "upstream": []
+      },
+      {
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          },
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "ERROR",
+            "value": "Collector query timed out"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "nullable": false,
+            "type": "STRING"
+          },
+          {
+            "name": "created_at",
+            "nullable": false,
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "amount",
+            "nullable": true,
+            "type": "NUMERIC"
+          },
+          {
+            "name": "region",
+            "nullable": true,
+            "type": "STRING"
+          }
+        ],
+        "description": "Sessionized web activity for product analytics.",
+        "freshnessMinutes": 60,
+        "health": "warning",
+        "id": "sessions",
+        "lineageCoverage": "declared",
+        "monitorAvailable": true,
+        "name": "web_sessions",
+        "namespace": "analytics.product",
+        "owner": "Product",
+        "publishedAt": "2026-11-01T11:12:00.000Z",
+        "rows": "6.2M",
+        "source": "BigQuery",
+        "upstream": [
+          "events"
+        ]
+      },
+      {
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          },
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "PASS",
+            "value": "0 invalid rows"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "nullable": false,
+            "type": "STRING"
+          },
+          {
+            "name": "created_at",
+            "nullable": false,
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "amount",
+            "nullable": true,
+            "type": "NUMERIC"
+          },
+          {
+            "name": "region",
+            "nullable": true,
+            "type": "STRING"
+          }
+        ],
+        "description": "Latest inventory by warehouse; collector currently unavailable.",
+        "freshnessMinutes": 60,
+        "health": "unknown",
+        "id": "inventory",
+        "lineageCoverage": "declared",
+        "monitorAvailable": false,
+        "name": "inventory_snapshot",
+        "namespace": "supply_chain.public",
+        "owner": "Operations",
+        "publishedAt": null,
+        "rows": "214K",
+        "source": "Spanner",
+        "upstream": []
+      },
+      {
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          },
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "PASS",
+            "value": "0 invalid rows"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "nullable": false,
+            "type": "STRING"
+          },
+          {
+            "name": "created_at",
+            "nullable": false,
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "amount",
+            "nullable": true,
+            "type": "NUMERIC"
+          },
+          {
+            "name": "region",
+            "nullable": true,
+            "type": "STRING"
+          }
+        ],
+        "description": "Curated business metrics for the executive dashboard.",
+        "freshnessMinutes": 120,
+        "health": "healthy",
+        "id": "dashboard",
+        "lineageCoverage": "declared",
+        "monitorAvailable": true,
+        "name": "executive_metrics",
+        "namespace": "analytics.reporting",
+        "owner": "Finance",
+        "publishedAt": "2026-11-01T11:45:00.000Z",
+        "rows": "1.2K",
+        "source": "BigQuery",
+        "upstream": [
+          "revenue",
+          "customers"
+        ]
+      }
+    ],
+    "incidents": [
+      {
+        "assetId": "orders",
+        "dimension": "Freshness",
+        "id": "INC-1042",
+        "openedAt": "2026-11-01T11:18:00Z",
+        "severity": "critical",
+        "state": "open",
+        "title": "Freshness threshold exceeded"
+      },
+      {
+        "assetId": "orders",
+        "column": "amount",
+        "dimension": "Quality",
+        "id": "INC-1041",
+        "openedAt": "2026-11-01T11:27:00Z",
+        "severity": "critical",
+        "state": "open",
+        "title": "Negative order amounts detected"
+      },
+      {
+        "assetId": "revenue",
+        "dimension": "Freshness",
+        "id": "INC-1040",
+        "openedAt": "2026-11-01T11:25:00Z",
+        "severity": "critical",
+        "state": "acknowledged",
+        "title": "Daily revenue publication is late"
+      },
+      {
+        "assetId": "sessions",
+        "column": "amount",
+        "dimension": "Monitor",
+        "id": "INC-1039",
+        "openedAt": "2026-11-01T11:45:00Z",
+        "severity": "warning",
+        "state": "open",
+        "title": "Quality check execution failed"
+      }
+    ],
+    "mode": "demo",
+    "now": "2026-11-01T12:00:00.000Z",
+    "version": 1
+  },
+  "status": 200
+}

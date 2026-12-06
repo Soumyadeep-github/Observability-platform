@@ -1,0 +1,695 @@
+{
+  "body": {
+    "columns": [
+      {
+        "alerts": [],
+        "assetId": "orders",
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          }
+        ],
+        "dataset": "fct_orders",
+        "health": "healthy",
+        "id": "orders:id",
+        "name": "id",
+        "namespace": "analytics.commerce",
+        "nullable": false,
+        "owner": "Commerce",
+        "reason": "Configured column assertions passed",
+        "source": "BigQuery",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "orders",
+        "checks": [],
+        "dataset": "fct_orders",
+        "health": "unknown",
+        "id": "orders:created_at",
+        "name": "created_at",
+        "namespace": "analytics.commerce",
+        "nullable": false,
+        "owner": "Commerce",
+        "reason": "No evaluated column checks",
+        "source": "BigQuery",
+        "type": "TIMESTAMP"
+      },
+      {
+        "alerts": [
+          {
+            "assetId": "orders",
+            "column": "amount",
+            "dimension": "Quality",
+            "id": "INC-1041",
+            "openedAt": "2026-11-01T11:27:00Z",
+            "severity": "critical",
+            "state": "open",
+            "title": "Negative order amounts detected"
+          }
+        ],
+        "assetId": "orders",
+        "checks": [
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "FAIL",
+            "value": "124 invalid rows · 0.4%"
+          }
+        ],
+        "dataset": "fct_orders",
+        "health": "critical",
+        "id": "orders:amount",
+        "name": "amount",
+        "namespace": "analytics.commerce",
+        "nullable": true,
+        "owner": "Commerce",
+        "reason": "A column quality assertion failed",
+        "source": "BigQuery",
+        "type": "NUMERIC"
+      },
+      {
+        "alerts": [],
+        "assetId": "orders",
+        "checks": [],
+        "dataset": "fct_orders",
+        "health": "unknown",
+        "id": "orders:region",
+        "name": "region",
+        "namespace": "analytics.commerce",
+        "nullable": true,
+        "owner": "Commerce",
+        "reason": "No evaluated column checks",
+        "source": "BigQuery",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "revenue",
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          }
+        ],
+        "dataset": "daily_revenue",
+        "health": "healthy",
+        "id": "revenue:id",
+        "name": "id",
+        "namespace": "analytics.finance",
+        "nullable": false,
+        "owner": "Finance",
+        "reason": "Configured column assertions passed",
+        "source": "BigQuery",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "revenue",
+        "checks": [],
+        "dataset": "daily_revenue",
+        "health": "unknown",
+        "id": "revenue:created_at",
+        "name": "created_at",
+        "namespace": "analytics.finance",
+        "nullable": false,
+        "owner": "Finance",
+        "reason": "No evaluated column checks",
+        "source": "BigQuery",
+        "type": "TIMESTAMP"
+      },
+      {
+        "alerts": [],
+        "assetId": "revenue",
+        "checks": [
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "PASS",
+            "value": "0 invalid rows"
+          }
+        ],
+        "dataset": "daily_revenue",
+        "health": "healthy",
+        "id": "revenue:amount",
+        "name": "amount",
+        "namespace": "analytics.finance",
+        "nullable": true,
+        "owner": "Finance",
+        "reason": "Configured column assertions passed",
+        "source": "BigQuery",
+        "type": "NUMERIC"
+      },
+      {
+        "alerts": [],
+        "assetId": "revenue",
+        "checks": [],
+        "dataset": "daily_revenue",
+        "health": "unknown",
+        "id": "revenue:region",
+        "name": "region",
+        "namespace": "analytics.finance",
+        "nullable": true,
+        "owner": "Finance",
+        "reason": "No evaluated column checks",
+        "source": "BigQuery",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "customers",
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          }
+        ],
+        "dataset": "dim_customers",
+        "health": "healthy",
+        "id": "customers:id",
+        "name": "id",
+        "namespace": "analytics.core",
+        "nullable": false,
+        "owner": "Growth",
+        "reason": "Configured column assertions passed",
+        "source": "BigQuery",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "customers",
+        "checks": [],
+        "dataset": "dim_customers",
+        "health": "unknown",
+        "id": "customers:created_at",
+        "name": "created_at",
+        "namespace": "analytics.core",
+        "nullable": false,
+        "owner": "Growth",
+        "reason": "No evaluated column checks",
+        "source": "BigQuery",
+        "type": "TIMESTAMP"
+      },
+      {
+        "alerts": [],
+        "assetId": "customers",
+        "checks": [
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "PASS",
+            "value": "0 invalid rows"
+          }
+        ],
+        "dataset": "dim_customers",
+        "health": "healthy",
+        "id": "customers:amount",
+        "name": "amount",
+        "namespace": "analytics.core",
+        "nullable": true,
+        "owner": "Growth",
+        "reason": "Configured column assertions passed",
+        "source": "BigQuery",
+        "type": "NUMERIC"
+      },
+      {
+        "alerts": [],
+        "assetId": "customers",
+        "checks": [],
+        "dataset": "dim_customers",
+        "health": "unknown",
+        "id": "customers:region",
+        "name": "region",
+        "namespace": "analytics.core",
+        "nullable": true,
+        "owner": "Growth",
+        "reason": "No evaluated column checks",
+        "source": "BigQuery",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "events",
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          }
+        ],
+        "dataset": "checkout_events",
+        "health": "healthy",
+        "id": "events:id",
+        "name": "id",
+        "namespace": "streaming.production",
+        "nullable": false,
+        "owner": "Commerce",
+        "reason": "Configured column assertions passed",
+        "source": "Kafka",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "events",
+        "checks": [],
+        "dataset": "checkout_events",
+        "health": "unknown",
+        "id": "events:created_at",
+        "name": "created_at",
+        "namespace": "streaming.production",
+        "nullable": false,
+        "owner": "Commerce",
+        "reason": "No evaluated column checks",
+        "source": "Kafka",
+        "type": "TIMESTAMP"
+      },
+      {
+        "alerts": [],
+        "assetId": "events",
+        "checks": [
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "PASS",
+            "value": "0 invalid rows"
+          }
+        ],
+        "dataset": "checkout_events",
+        "health": "healthy",
+        "id": "events:amount",
+        "name": "amount",
+        "namespace": "streaming.production",
+        "nullable": true,
+        "owner": "Commerce",
+        "reason": "Configured column assertions passed",
+        "source": "Kafka",
+        "type": "NUMERIC"
+      },
+      {
+        "alerts": [],
+        "assetId": "events",
+        "checks": [],
+        "dataset": "checkout_events",
+        "health": "unknown",
+        "id": "events:region",
+        "name": "region",
+        "namespace": "streaming.production",
+        "nullable": true,
+        "owner": "Commerce",
+        "reason": "No evaluated column checks",
+        "source": "Kafka",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "payments",
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          }
+        ],
+        "dataset": "payments",
+        "health": "healthy",
+        "id": "payments:id",
+        "name": "id",
+        "namespace": "operational.public",
+        "nullable": false,
+        "owner": "Payments",
+        "reason": "Configured column assertions passed",
+        "source": "PostgreSQL",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "payments",
+        "checks": [],
+        "dataset": "payments",
+        "health": "unknown",
+        "id": "payments:created_at",
+        "name": "created_at",
+        "namespace": "operational.public",
+        "nullable": false,
+        "owner": "Payments",
+        "reason": "No evaluated column checks",
+        "source": "PostgreSQL",
+        "type": "TIMESTAMP"
+      },
+      {
+        "alerts": [],
+        "assetId": "payments",
+        "checks": [
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "PASS",
+            "value": "0 invalid rows"
+          }
+        ],
+        "dataset": "payments",
+        "health": "healthy",
+        "id": "payments:amount",
+        "name": "amount",
+        "namespace": "operational.public",
+        "nullable": true,
+        "owner": "Payments",
+        "reason": "Configured column assertions passed",
+        "source": "PostgreSQL",
+        "type": "NUMERIC"
+      },
+      {
+        "alerts": [],
+        "assetId": "payments",
+        "checks": [],
+        "dataset": "payments",
+        "health": "unknown",
+        "id": "payments:region",
+        "name": "region",
+        "namespace": "operational.public",
+        "nullable": true,
+        "owner": "Payments",
+        "reason": "No evaluated column checks",
+        "source": "PostgreSQL",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "sessions",
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          }
+        ],
+        "dataset": "web_sessions",
+        "health": "healthy",
+        "id": "sessions:id",
+        "name": "id",
+        "namespace": "analytics.product",
+        "nullable": false,
+        "owner": "Product",
+        "reason": "Configured column assertions passed",
+        "source": "BigQuery",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "sessions",
+        "checks": [],
+        "dataset": "web_sessions",
+        "health": "unknown",
+        "id": "sessions:created_at",
+        "name": "created_at",
+        "namespace": "analytics.product",
+        "nullable": false,
+        "owner": "Product",
+        "reason": "No evaluated column checks",
+        "source": "BigQuery",
+        "type": "TIMESTAMP"
+      },
+      {
+        "alerts": [
+          {
+            "assetId": "sessions",
+            "column": "amount",
+            "dimension": "Monitor",
+            "id": "INC-1039",
+            "openedAt": "2026-11-01T11:45:00Z",
+            "severity": "warning",
+            "state": "open",
+            "title": "Quality check execution failed"
+          }
+        ],
+        "assetId": "sessions",
+        "checks": [
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "ERROR",
+            "value": "Collector query timed out"
+          }
+        ],
+        "dataset": "web_sessions",
+        "health": "warning",
+        "id": "sessions:amount",
+        "name": "amount",
+        "namespace": "analytics.product",
+        "nullable": true,
+        "owner": "Product",
+        "reason": "A column check could not execute",
+        "source": "BigQuery",
+        "type": "NUMERIC"
+      },
+      {
+        "alerts": [],
+        "assetId": "sessions",
+        "checks": [],
+        "dataset": "web_sessions",
+        "health": "unknown",
+        "id": "sessions:region",
+        "name": "region",
+        "namespace": "analytics.product",
+        "nullable": true,
+        "owner": "Product",
+        "reason": "No evaluated column checks",
+        "source": "BigQuery",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "inventory",
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          }
+        ],
+        "dataset": "inventory_snapshot",
+        "health": "unknown",
+        "id": "inventory:id",
+        "name": "id",
+        "namespace": "supply_chain.public",
+        "nullable": false,
+        "owner": "Operations",
+        "reason": "Collector unavailable; column evidence cannot be verified",
+        "source": "Spanner",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "inventory",
+        "checks": [],
+        "dataset": "inventory_snapshot",
+        "health": "unknown",
+        "id": "inventory:created_at",
+        "name": "created_at",
+        "namespace": "supply_chain.public",
+        "nullable": false,
+        "owner": "Operations",
+        "reason": "Collector unavailable; column evidence cannot be verified",
+        "source": "Spanner",
+        "type": "TIMESTAMP"
+      },
+      {
+        "alerts": [],
+        "assetId": "inventory",
+        "checks": [
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "PASS",
+            "value": "0 invalid rows"
+          }
+        ],
+        "dataset": "inventory_snapshot",
+        "health": "unknown",
+        "id": "inventory:amount",
+        "name": "amount",
+        "namespace": "supply_chain.public",
+        "nullable": true,
+        "owner": "Operations",
+        "reason": "Collector unavailable; column evidence cannot be verified",
+        "source": "Spanner",
+        "type": "NUMERIC"
+      },
+      {
+        "alerts": [],
+        "assetId": "inventory",
+        "checks": [],
+        "dataset": "inventory_snapshot",
+        "health": "unknown",
+        "id": "inventory:region",
+        "name": "region",
+        "namespace": "supply_chain.public",
+        "nullable": true,
+        "owner": "Operations",
+        "reason": "Collector unavailable; column evidence cannot be verified",
+        "source": "Spanner",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "dashboard",
+        "checks": [
+          {
+            "column": "id",
+            "id": "not-null",
+            "name": "Primary key is not null",
+            "status": "PASS",
+            "value": "0 null values"
+          },
+          {
+            "column": "id",
+            "id": "unique",
+            "name": "Primary key is unique",
+            "status": "PASS",
+            "value": "100% unique"
+          }
+        ],
+        "dataset": "executive_metrics",
+        "health": "healthy",
+        "id": "dashboard:id",
+        "name": "id",
+        "namespace": "analytics.reporting",
+        "nullable": false,
+        "owner": "Finance",
+        "reason": "Configured column assertions passed",
+        "source": "BigQuery",
+        "type": "STRING"
+      },
+      {
+        "alerts": [],
+        "assetId": "dashboard",
+        "checks": [],
+        "dataset": "executive_metrics",
+        "health": "unknown",
+        "id": "dashboard:created_at",
+        "name": "created_at",
+        "namespace": "analytics.reporting",
+        "nullable": false,
+        "owner": "Finance",
+        "reason": "No evaluated column checks",
+        "source": "BigQuery",
+        "type": "TIMESTAMP"
+      },
+      {
+        "alerts": [],
+        "assetId": "dashboard",
+        "checks": [
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "PASS",
+            "value": "0 invalid rows"
+          }
+        ],
+        "dataset": "executive_metrics",
+        "health": "healthy",
+        "id": "dashboard:amount",
+        "name": "amount",
+        "namespace": "analytics.reporting",
+        "nullable": true,
+        "owner": "Finance",
+        "reason": "Configured column assertions passed",
+        "source": "BigQuery",
+        "type": "NUMERIC"
+      },
+      {
+        "alerts": [],
+        "assetId": "dashboard",
+        "checks": [],
+        "dataset": "executive_metrics",
+        "health": "unknown",
+        "id": "dashboard:region",
+        "name": "region",
+        "namespace": "analytics.reporting",
+        "nullable": true,
+        "owner": "Finance",
+        "reason": "No evaluated column checks",
+        "source": "BigQuery",
+        "type": "STRING"
+      }
+    ],
+    "coverage": "Quality health uses explicitly scoped sample checks; table freshness is not inherited",
+    "mode": "demo"
+  },
+  "status": 200
+}

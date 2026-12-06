@@ -1,0 +1,72 @@
+{
+  "body": {
+    "coverage": "Illustrative column mappings from SDK-generated facets; not discovered from real queries",
+    "graph": [
+      {
+        "data": {
+          "dataset": "fct_orders",
+          "field": "id",
+          "fieldType": "STRING",
+          "namespace": "analytics.commerce",
+          "transformationDescription": null,
+          "transformationType": null
+        },
+        "id": "datasetField:analytics.commerce:fct_orders:id",
+        "inEdges": [],
+        "outEdges": [
+          {
+            "destination": "datasetField:analytics.finance:daily_revenue:id",
+            "origin": "datasetField:analytics.commerce:fct_orders:id"
+          }
+        ],
+        "type": "DATASET_FIELD"
+      },
+      {
+        "data": {
+          "dataset": "daily_revenue",
+          "field": "id",
+          "fieldType": "STRING",
+          "namespace": "analytics.finance",
+          "transformationDescription": "Copy order identifier",
+          "transformationType": "IDENTITY"
+        },
+        "id": "datasetField:analytics.finance:daily_revenue:id",
+        "inEdges": [
+          {
+            "destination": "datasetField:analytics.finance:daily_revenue:id",
+            "origin": "datasetField:analytics.commerce:fct_orders:id"
+          }
+        ],
+        "outEdges": [
+          {
+            "destination": "datasetField:analytics.reporting:executive_metrics:id",
+            "origin": "datasetField:analytics.finance:daily_revenue:id"
+          }
+        ],
+        "type": "DATASET_FIELD"
+      },
+      {
+        "data": {
+          "dataset": "executive_metrics",
+          "field": "id",
+          "fieldType": "STRING",
+          "namespace": "analytics.reporting",
+          "transformationDescription": "Copy reporting identifier",
+          "transformationType": "IDENTITY"
+        },
+        "id": "datasetField:analytics.reporting:executive_metrics:id",
+        "inEdges": [
+          {
+            "destination": "datasetField:analytics.reporting:executive_metrics:id",
+            "origin": "datasetField:analytics.finance:daily_revenue:id"
+          }
+        ],
+        "outEdges": [],
+        "type": "DATASET_FIELD"
+      }
+    ],
+    "mode": "demo",
+    "provider": "Explicit OpenLineage columnLineage facet fixtures"
+  },
+  "status": 200
+}

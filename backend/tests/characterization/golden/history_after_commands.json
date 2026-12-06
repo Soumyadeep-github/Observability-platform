@@ -1,0 +1,31 @@
+{
+  "body": [
+    {
+      "data": {
+        "id": "INC-1042",
+        "state": "resolved"
+      },
+      "id": 3,
+      "kind": "incident"
+    },
+    {
+      "data": {
+        "id": "INC-1042",
+        "state": "acknowledged"
+      },
+      "id": 2,
+      "kind": "incident"
+    },
+    {
+      "data": {
+        "assetId": "orders",
+        "eventId": "commit-1",
+        "evidenceKind": "sink_commit",
+        "publishedAt": "2026-11-01T12:00:00+00:00"
+      },
+      "id": 1,
+      "kind": "publication"
+    }
+  ],
+  "status": 200
+}

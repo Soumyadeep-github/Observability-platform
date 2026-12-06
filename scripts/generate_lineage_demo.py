@@ -19,7 +19,7 @@ PRODUCER = 'https://github.com/Soumyadeep-github/Observability-platform'
 
 
 def generate():
-    seed = json.loads((ROOT / 'backend/app/demo_seed.json').read_text())
+    seed = json.loads((ROOT / 'backend/app/adapters/fixtures/demo_seed.json').read_text())
     by_id = {a['id']: a for a in seed['assets']}
     nodes = {}
     def dataset_id(a):
@@ -103,9 +103,9 @@ def generate():
                     edge = {'origin': origin, 'destination': target}
                     column_nodes[origin]['outEdges'].append(edge)
                     column_nodes[target]['inEdges'].append(edge)
-    (ROOT / 'backend/app/demo_columns.json').write_text(json.dumps({'graph': list(column_nodes.values())}, indent=2) + '\n')
-    (ROOT / 'backend/app/demo_lineage.json').write_text(json.dumps({'graph': list(nodes.values())}, indent=2) + '\n')
-    (ROOT / 'backend/app/demo_openlineage.json').write_text(json.dumps(events, indent=2) + '\n')
+    (ROOT / 'backend/app/adapters/fixtures/demo_columns.json').write_text(json.dumps({'graph': list(column_nodes.values())}, indent=2) + '\n')
+    (ROOT / 'backend/app/adapters/fixtures/demo_lineage.json').write_text(json.dumps({'graph': list(nodes.values())}, indent=2) + '\n')
+    (ROOT / 'backend/app/adapters/fixtures/demo_openlineage.json').write_text(json.dumps(events, indent=2) + '\n')
     print(f'Generated {len(events)} official SDK RunEvents and {len(nodes)} fixture graph objects.')
 
 

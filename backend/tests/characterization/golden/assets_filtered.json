@@ -1,0 +1,67 @@
+{
+  "body": [
+    {
+      "checks": [
+        {
+          "column": "id",
+          "id": "not-null",
+          "name": "Primary key is not null",
+          "status": "PASS",
+          "value": "0 null values"
+        },
+        {
+          "column": "id",
+          "id": "unique",
+          "name": "Primary key is unique",
+          "status": "PASS",
+          "value": "100% unique"
+        },
+        {
+          "column": "amount",
+          "id": "range",
+          "name": "Amount is non-negative",
+          "status": "PASS",
+          "value": "0 invalid rows"
+        }
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "type": "STRING"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "amount",
+          "nullable": true,
+          "type": "NUMERIC"
+        },
+        {
+          "name": "region",
+          "nullable": true,
+          "type": "STRING"
+        }
+      ],
+      "description": "Daily aggregated revenue by market and channel.",
+      "freshnessMinutes": 60,
+      "health": "critical",
+      "id": "revenue",
+      "lineageCoverage": "declared",
+      "monitorAvailable": true,
+      "name": "daily_revenue",
+      "namespace": "analytics.finance",
+      "owner": "Finance",
+      "publishedAt": "2026-11-01T10:25:00.000Z",
+      "rows": "18.2K",
+      "source": "BigQuery",
+      "upstream": [
+        "orders"
+      ]
+    }
+  ],
+  "status": 200
+}

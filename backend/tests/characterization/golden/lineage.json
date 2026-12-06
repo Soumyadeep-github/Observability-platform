@@ -1,0 +1,408 @@
+{
+  "body": {
+    "coverage": "Sample RunEvents generated with the OpenLineage Python SDK; not live ingestion",
+    "graph": [
+      {
+        "data": {
+          "description": "Order-level revenue and payment facts. Feeds daily revenue and the executive dashboard.",
+          "fields": [
+            {
+              "name": "id",
+              "type": "STRING"
+            },
+            {
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "amount",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "region",
+              "type": "STRING"
+            }
+          ],
+          "id": {
+            "name": "fct_orders",
+            "namespace": "analytics.commerce"
+          },
+          "name": "fct_orders",
+          "namespace": "analytics.commerce",
+          "sourceName": "BigQuery"
+        },
+        "id": "dataset:analytics.commerce:fct_orders",
+        "inEdges": [],
+        "outEdges": [
+          {
+            "destination": "job:signal.demo:build_daily_revenue",
+            "origin": "dataset:analytics.commerce:fct_orders"
+          }
+        ],
+        "type": "DATASET"
+      },
+      {
+        "data": {
+          "description": "Daily aggregated revenue by market and channel.",
+          "fields": [
+            {
+              "name": "id",
+              "type": "STRING"
+            },
+            {
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "amount",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "region",
+              "type": "STRING"
+            }
+          ],
+          "id": {
+            "name": "daily_revenue",
+            "namespace": "analytics.finance"
+          },
+          "name": "daily_revenue",
+          "namespace": "analytics.finance",
+          "sourceName": "BigQuery"
+        },
+        "id": "dataset:analytics.finance:daily_revenue",
+        "inEdges": [
+          {
+            "destination": "dataset:analytics.finance:daily_revenue",
+            "origin": "job:signal.demo:build_daily_revenue"
+          }
+        ],
+        "outEdges": [
+          {
+            "destination": "job:signal.demo:build_executive_metrics",
+            "origin": "dataset:analytics.finance:daily_revenue"
+          }
+        ],
+        "type": "DATASET"
+      },
+      {
+        "data": {
+          "description": "Customer profiles and lifecycle attributes.",
+          "fields": [
+            {
+              "name": "id",
+              "type": "STRING"
+            },
+            {
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "amount",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "region",
+              "type": "STRING"
+            }
+          ],
+          "id": {
+            "name": "dim_customers",
+            "namespace": "analytics.core"
+          },
+          "name": "dim_customers",
+          "namespace": "analytics.core",
+          "sourceName": "BigQuery"
+        },
+        "id": "dataset:analytics.core:dim_customers",
+        "inEdges": [],
+        "outEdges": [
+          {
+            "destination": "job:signal.demo:build_executive_metrics",
+            "origin": "dataset:analytics.core:dim_customers"
+          }
+        ],
+        "type": "DATASET"
+      },
+      {
+        "data": {
+          "description": "Checkout events from the production event stream.",
+          "fields": [
+            {
+              "name": "id",
+              "type": "STRING"
+            },
+            {
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "amount",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "region",
+              "type": "STRING"
+            }
+          ],
+          "id": {
+            "name": "checkout_events",
+            "namespace": "streaming.production"
+          },
+          "name": "checkout_events",
+          "namespace": "streaming.production",
+          "sourceName": "Kafka"
+        },
+        "id": "dataset:streaming.production:checkout_events",
+        "inEdges": [],
+        "outEdges": [
+          {
+            "destination": "job:signal.demo:build_web_sessions",
+            "origin": "dataset:streaming.production:checkout_events"
+          }
+        ],
+        "type": "DATASET"
+      },
+      {
+        "data": {
+          "description": "Committed payment transactions from the operational store.",
+          "fields": [
+            {
+              "name": "id",
+              "type": "STRING"
+            },
+            {
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "amount",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "region",
+              "type": "STRING"
+            }
+          ],
+          "id": {
+            "name": "payments",
+            "namespace": "operational.public"
+          },
+          "name": "payments",
+          "namespace": "operational.public",
+          "sourceName": "PostgreSQL"
+        },
+        "id": "dataset:operational.public:payments",
+        "inEdges": [],
+        "outEdges": [],
+        "type": "DATASET"
+      },
+      {
+        "data": {
+          "description": "Sessionized web activity for product analytics.",
+          "fields": [
+            {
+              "name": "id",
+              "type": "STRING"
+            },
+            {
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "amount",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "region",
+              "type": "STRING"
+            }
+          ],
+          "id": {
+            "name": "web_sessions",
+            "namespace": "analytics.product"
+          },
+          "name": "web_sessions",
+          "namespace": "analytics.product",
+          "sourceName": "BigQuery"
+        },
+        "id": "dataset:analytics.product:web_sessions",
+        "inEdges": [
+          {
+            "destination": "dataset:analytics.product:web_sessions",
+            "origin": "job:signal.demo:build_web_sessions"
+          }
+        ],
+        "outEdges": [],
+        "type": "DATASET"
+      },
+      {
+        "data": {
+          "description": "Latest inventory by warehouse; collector currently unavailable.",
+          "fields": [
+            {
+              "name": "id",
+              "type": "STRING"
+            },
+            {
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "amount",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "region",
+              "type": "STRING"
+            }
+          ],
+          "id": {
+            "name": "inventory_snapshot",
+            "namespace": "supply_chain.public"
+          },
+          "name": "inventory_snapshot",
+          "namespace": "supply_chain.public",
+          "sourceName": "Spanner"
+        },
+        "id": "dataset:supply_chain.public:inventory_snapshot",
+        "inEdges": [],
+        "outEdges": [],
+        "type": "DATASET"
+      },
+      {
+        "data": {
+          "description": "Curated business metrics for the executive dashboard.",
+          "fields": [
+            {
+              "name": "id",
+              "type": "STRING"
+            },
+            {
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "amount",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "region",
+              "type": "STRING"
+            }
+          ],
+          "id": {
+            "name": "executive_metrics",
+            "namespace": "analytics.reporting"
+          },
+          "name": "executive_metrics",
+          "namespace": "analytics.reporting",
+          "sourceName": "BigQuery"
+        },
+        "id": "dataset:analytics.reporting:executive_metrics",
+        "inEdges": [
+          {
+            "destination": "dataset:analytics.reporting:executive_metrics",
+            "origin": "job:signal.demo:build_executive_metrics"
+          }
+        ],
+        "outEdges": [],
+        "type": "DATASET"
+      },
+      {
+        "data": {
+          "description": "Sample transformation generated with the OpenLineage Python SDK.",
+          "id": {
+            "name": "build_daily_revenue",
+            "namespace": "signal.demo"
+          },
+          "latestRun": {
+            "id": "4a60441a-417c-52b1-a8b7-cb3936e7e6f1",
+            "state": "COMPLETED"
+          },
+          "name": "build_daily_revenue",
+          "namespace": "signal.demo"
+        },
+        "id": "job:signal.demo:build_daily_revenue",
+        "inEdges": [
+          {
+            "destination": "job:signal.demo:build_daily_revenue",
+            "origin": "dataset:analytics.commerce:fct_orders"
+          }
+        ],
+        "outEdges": [
+          {
+            "destination": "dataset:analytics.finance:daily_revenue",
+            "origin": "job:signal.demo:build_daily_revenue"
+          }
+        ],
+        "type": "JOB"
+      },
+      {
+        "data": {
+          "description": "Sample transformation generated with the OpenLineage Python SDK.",
+          "id": {
+            "name": "build_web_sessions",
+            "namespace": "signal.demo"
+          },
+          "latestRun": {
+            "id": "200e5cf9-1c17-573b-8bd5-e392b1284968",
+            "state": "COMPLETED"
+          },
+          "name": "build_web_sessions",
+          "namespace": "signal.demo"
+        },
+        "id": "job:signal.demo:build_web_sessions",
+        "inEdges": [
+          {
+            "destination": "job:signal.demo:build_web_sessions",
+            "origin": "dataset:streaming.production:checkout_events"
+          }
+        ],
+        "outEdges": [
+          {
+            "destination": "dataset:analytics.product:web_sessions",
+            "origin": "job:signal.demo:build_web_sessions"
+          }
+        ],
+        "type": "JOB"
+      },
+      {
+        "data": {
+          "description": "Sample transformation generated with the OpenLineage Python SDK.",
+          "id": {
+            "name": "build_executive_metrics",
+            "namespace": "signal.demo"
+          },
+          "latestRun": {
+            "id": "bf182a58-531a-5a80-aca1-f79e985e3783",
+            "state": "COMPLETED"
+          },
+          "name": "build_executive_metrics",
+          "namespace": "signal.demo"
+        },
+        "id": "job:signal.demo:build_executive_metrics",
+        "inEdges": [
+          {
+            "destination": "job:signal.demo:build_executive_metrics",
+            "origin": "dataset:analytics.finance:daily_revenue"
+          },
+          {
+            "destination": "job:signal.demo:build_executive_metrics",
+            "origin": "dataset:analytics.core:dim_customers"
+          }
+        ],
+        "outEdges": [
+          {
+            "destination": "dataset:analytics.reporting:executive_metrics",
+            "origin": "job:signal.demo:build_executive_metrics"
+          }
+        ],
+        "type": "JOB"
+      }
+    ],
+    "mode": "demo",
+    "provider": "Marquez graph fixture"
+  },
+  "status": 200
+}

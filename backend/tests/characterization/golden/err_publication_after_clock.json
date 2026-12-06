@@ -1,0 +1,6 @@
+{
+  "body": {
+    "detail": "Publication cannot be after the fixed demo clock"
+  },
+  "status": 422
+}

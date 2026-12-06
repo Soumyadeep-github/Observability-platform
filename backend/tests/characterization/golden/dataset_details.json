@@ -1,0 +1,32 @@
+{
+  "body": {
+    "description": "Order-level revenue and payment facts. Feeds daily revenue and the executive dashboard.",
+    "fields": [
+      {
+        "name": "id",
+        "nullable": false,
+        "type": "STRING"
+      },
+      {
+        "name": "created_at",
+        "nullable": false,
+        "type": "TIMESTAMP"
+      },
+      {
+        "name": "amount",
+        "nullable": true,
+        "type": "NUMERIC"
+      },
+      {
+        "name": "region",
+        "nullable": true,
+        "type": "STRING"
+      }
+    ],
+    "mode": "demo",
+    "name": "fct_orders",
+    "namespace": "analytics.commerce",
+    "provider": "Sample schema"
+  },
+  "status": 200
+}

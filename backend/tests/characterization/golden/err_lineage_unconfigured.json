@@ -1,0 +1,6 @@
+{
+  "body": {
+    "detail": "Marquez is not configured. Set MARQUEZ_URL to ingest OpenLineage RunEvents."
+  },
+  "status": 503
+}

@@ -1,0 +1,78 @@
+{
+  "body": {
+    "coverage": "Sample RunEvents generated with the OpenLineage Python SDK; not live ingestion",
+    "graph": [
+      {
+        "data": {
+          "description": "Order-level revenue and payment facts. Feeds daily revenue and the executive dashboard.",
+          "fields": [
+            {
+              "name": "id",
+              "type": "STRING"
+            },
+            {
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "amount",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "region",
+              "type": "STRING"
+            }
+          ],
+          "id": {
+            "name": "fct_orders",
+            "namespace": "analytics.commerce"
+          },
+          "name": "fct_orders",
+          "namespace": "analytics.commerce",
+          "sourceName": "BigQuery"
+        },
+        "id": "dataset:analytics.commerce:fct_orders",
+        "inEdges": [],
+        "outEdges": [
+          {
+            "destination": "job:signal.demo:build_daily_revenue",
+            "origin": "dataset:analytics.commerce:fct_orders"
+          }
+        ],
+        "type": "DATASET"
+      },
+      {
+        "data": {
+          "description": "Sample transformation generated with the OpenLineage Python SDK.",
+          "id": {
+            "name": "build_daily_revenue",
+            "namespace": "signal.demo"
+          },
+          "latestRun": {
+            "id": "4a60441a-417c-52b1-a8b7-cb3936e7e6f1",
+            "state": "COMPLETED"
+          },
+          "name": "build_daily_revenue",
+          "namespace": "signal.demo"
+        },
+        "id": "job:signal.demo:build_daily_revenue",
+        "inEdges": [
+          {
+            "destination": "job:signal.demo:build_daily_revenue",
+            "origin": "dataset:analytics.commerce:fct_orders"
+          }
+        ],
+        "outEdges": [
+          {
+            "destination": "dataset:analytics.finance:daily_revenue",
+            "origin": "job:signal.demo:build_daily_revenue"
+          }
+        ],
+        "type": "JOB"
+      }
+    ],
+    "mode": "demo",
+    "provider": "Marquez graph fixture"
+  },
+  "status": 200
+}

@@ -1,0 +1,6 @@
+{
+  "body": {
+    "detail": "Acknowledge an open incident before resolving it; resolved incidents are final"
+  },
+  "status": 409
+}

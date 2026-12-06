@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { api } from "./api";
-import fixture from "../../backend/app/demo_seed.json";
+import fixture from "../../backend/app/adapters/fixtures/demo_seed.json";
 import type { DemoState, Health } from "./domain/model";
 import { filterAssets, minutesAgo, qualityRate } from "./domain/model";
 vi.mock("./api", async (importOriginal) => ({
@@ -173,8 +173,8 @@ describe("presentation helpers", () => {
 
 it("removes Columns navigation and routes schema tracing directly into Lineage", async () => {
   const user = userEvent.setup();
-  const graph = await import("../../backend/app/demo_lineage.json");
-  const columns = await import("../../backend/app/demo_columns.json");
+  const graph = await import("../../backend/app/adapters/fixtures/demo_lineage.json");
+  const columns = await import("../../backend/app/adapters/fixtures/demo_columns.json");
   vi.stubGlobal(
     "ResizeObserver",
     class {

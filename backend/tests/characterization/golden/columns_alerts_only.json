@@ -1,0 +1,77 @@
+{
+  "body": {
+    "columns": [
+      {
+        "alerts": [
+          {
+            "assetId": "orders",
+            "column": "amount",
+            "dimension": "Quality",
+            "id": "INC-1041",
+            "openedAt": "2026-11-01T11:27:00Z",
+            "severity": "critical",
+            "state": "open",
+            "title": "Negative order amounts detected"
+          }
+        ],
+        "assetId": "orders",
+        "checks": [
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "FAIL",
+            "value": "124 invalid rows · 0.4%"
+          }
+        ],
+        "dataset": "fct_orders",
+        "health": "critical",
+        "id": "orders:amount",
+        "name": "amount",
+        "namespace": "analytics.commerce",
+        "nullable": true,
+        "owner": "Commerce",
+        "reason": "A column quality assertion failed",
+        "source": "BigQuery",
+        "type": "NUMERIC"
+      },
+      {
+        "alerts": [
+          {
+            "assetId": "sessions",
+            "column": "amount",
+            "dimension": "Monitor",
+            "id": "INC-1039",
+            "openedAt": "2026-11-01T11:45:00Z",
+            "severity": "warning",
+            "state": "open",
+            "title": "Quality check execution failed"
+          }
+        ],
+        "assetId": "sessions",
+        "checks": [
+          {
+            "column": "amount",
+            "id": "range",
+            "name": "Amount is non-negative",
+            "status": "ERROR",
+            "value": "Collector query timed out"
+          }
+        ],
+        "dataset": "web_sessions",
+        "health": "warning",
+        "id": "sessions:amount",
+        "name": "amount",
+        "namespace": "analytics.product",
+        "nullable": true,
+        "owner": "Product",
+        "reason": "A column check could not execute",
+        "source": "BigQuery",
+        "type": "NUMERIC"
+      }
+    ],
+    "coverage": "Quality health uses explicitly scoped sample checks; table freshness is not inherited",
+    "mode": "demo"
+  },
+  "status": 200
+}

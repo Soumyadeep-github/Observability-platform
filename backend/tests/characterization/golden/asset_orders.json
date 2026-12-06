@@ -1,0 +1,63 @@
+{
+  "body": {
+    "checks": [
+      {
+        "column": "id",
+        "id": "not-null",
+        "name": "Primary key is not null",
+        "status": "PASS",
+        "value": "0 null values"
+      },
+      {
+        "column": "id",
+        "id": "unique",
+        "name": "Primary key is unique",
+        "status": "PASS",
+        "value": "100% unique"
+      },
+      {
+        "column": "amount",
+        "id": "range",
+        "name": "Amount is non-negative",
+        "status": "FAIL",
+        "value": "124 invalid rows · 0.4%"
+      }
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "nullable": false,
+        "type": "STRING"
+      },
+      {
+        "name": "created_at",
+        "nullable": false,
+        "type": "TIMESTAMP"
+      },
+      {
+        "name": "amount",
+        "nullable": true,
+        "type": "NUMERIC"
+      },
+      {
+        "name": "region",
+        "nullable": true,
+        "type": "STRING"
+      }
+    ],
+    "description": "Order-level revenue and payment facts. Feeds daily revenue and the executive dashboard.",
+    "freshnessMinutes": 60,
+    "health": "critical",
+    "id": "orders",
+    "lineageCoverage": "declared",
+    "monitorAvailable": true,
+    "name": "fct_orders",
+    "namespace": "analytics.commerce",
+    "owner": "Commerce",
+    "publishedAt": "2026-11-01T10:18:00.000Z",
+    "rows": "2.4M",
+    "source": "BigQuery",
+    "upstream": []
+  },
+  "status": 200
+}

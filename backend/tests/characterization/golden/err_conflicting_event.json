@@ -1,0 +1,6 @@
+{
+  "body": {
+    "detail": "Event ID already used with different evidence"
+  },
+  "status": 409
+}

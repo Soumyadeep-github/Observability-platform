@@ -3,8 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import LineageFlow from "./LineageFlow";
 import { toMarquezLayout, type LineageObject } from "../domain/lineage";
-import fixture from "../../../backend/app/demo_lineage.json";
-import columnFixture from "../../../backend/app/demo_columns.json";
+import fixture from "../../../backend/app/adapters/fixtures/demo_lineage.json";
+import columnFixture from "../../../backend/app/adapters/fixtures/demo_columns.json";
 const graph = fixture.graph as LineageObject[];
 const json = (value: unknown, status = 200) =>
   new Response(JSON.stringify(value), { status });

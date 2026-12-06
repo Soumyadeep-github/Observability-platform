@@ -4,7 +4,7 @@ import sqlite3
 
 from fastapi.testclient import TestClient
 from app.main import create_app, SEED
-from app.columns import project_columns
+from app.domain.columns import project_columns
 
 
 def test_column_health_does_not_inherit_table_freshness_or_alerts(tmp_path):

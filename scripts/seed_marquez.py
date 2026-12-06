@@ -11,7 +11,7 @@ base_url = os.environ.get('MARQUEZ_URL', '').rstrip('/')
 if not base_url:
     raise SystemExit('Set MARQUEZ_URL, for example http://127.0.0.1:5002')
 # This is an explicit sample-data import, never called automatically by the API.
-events = json.loads((ROOT / 'backend/app/demo_openlineage.json').read_text())
+events = json.loads((ROOT / 'backend/app/adapters/fixtures/demo_openlineage.json').read_text())
 with httpx.Client(timeout=30, follow_redirects=False, trust_env=False) as client:
     for event in events:
         response = client.post(base_url + '/api/v1/lineage', json=event)

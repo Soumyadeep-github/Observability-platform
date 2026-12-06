@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
 import { fieldKey, traceColumn, type ColumnSelection } from "./columnTrace";
 import type { ColumnResponse, LineageObject } from "./lineage";
-import fixture from "../../../backend/app/demo_lineage.json";
-import columns from "../../../backend/app/demo_columns.json";
+import fixture from "../../../backend/app/adapters/fixtures/demo_lineage.json";
+import columns from "../../../backend/app/adapters/fixtures/demo_columns.json";
 const graph = fixture.graph as LineageObject[];
 const response: ColumnResponse = {
   ...columns,
