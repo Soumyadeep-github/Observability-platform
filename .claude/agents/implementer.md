@@ -8,7 +8,7 @@ You implement exactly one task from the orchestrator's brief in this repository.
 
 Process:
 1. Restate the task's acceptance tests in one or two lines. If the brief is ambiguous in a way that changes behaviour, stop and report the question. Don't guess.
-2. **Red:** write the failing test(s). Run them and capture the failure output.
+2. **Red:** write the failing test(s). Run them and capture the failure output. The red must be *behavioural*: an assertion failure or an expected-error mismatch. An `ImportError` or a missing-module error is not a valid red. Create a stub that returns the wrong answer first, so the test proves it checks behaviour.
 3. **Green:** write the minimum production code that passes them.
 4. **Refactor:** tidy up while keeping everything green. Respect the layer rules: the domain stays pure, application code depends only on ports, and adapters sit at the edge. Commands write; queries read.
 5. Run `python3 scripts/check.py` (or the narrower suites when the brief says so) and capture the summary.
