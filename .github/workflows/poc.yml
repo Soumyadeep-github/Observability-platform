@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -31,3 +33,37 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci --legacy-peer-deps
       - run: npm run check
+  tdd:
+    runs-on: ubuntu-latest
+    env:
+      EVENT_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: npm ci --legacy-peer-deps
+        working-directory: frontend
+      - name: Resolve base (new branches use the merge-base with origin/master)
+        run: |
+          base="$EVENT_BASE"
+          case "$base" in
+            ""|*[!0]*) ;;
+            *) base="" ;;
+          esac
+          if [ -z "$base" ]; then base="$(git merge-base origin/master HEAD)"; fi
+          echo "TDD_BASE=$base" >> "$GITHUB_ENV"
+      - name: TDD gate (production changes need test changes)
+        run: python scripts/tdd_ci.py --base "$TDD_BASE"
+      - name: TDD proof (changed tests fail against the old code)
+        run: python scripts/tdd_proof.py --base "$TDD_BASE"

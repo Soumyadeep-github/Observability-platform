@@ -1,0 +1,6 @@
+#!/bin/sh
+# Local TDD gate. Installed by `python3 scripts/setup_dev.py` (core.hooksPath=.githooks).
+root="$(git rev-parse --show-toplevel)" || exit 1
+py="$root/.venv/bin/python"
+[ -x "$py" ] || py=python3
+exec "$py" "$root/scripts/pre_push.py" "$@"

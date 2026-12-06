@@ -9,6 +9,16 @@ ROOT = Path(__file__).resolve().parents[1]
 COVERAGE = ["--cov=app", "--cov-report=term-missing:skip-covered", "--cov-fail-under=95"]
 
 
+def hooks_problem(root, env=None):
+    """A message when core.hooksPath is not .githooks (skipped in CI), else None."""
+    if (os.environ if env is None else env).get("CI"):
+        return None
+    done = subprocess.run(["git", "config", "core.hooksPath"], cwd=root, capture_output=True, text=True)
+    if done.stdout.strip() == ".githooks":
+        return None
+    return "git hooks are not installed (core.hooksPath is not .githooks). Run: python3 scripts/setup_dev.py"
+
+
 def run(title, command, cwd, env=None):
     print(f"\n== {title}: {' '.join(command)}", flush=True)
     return subprocess.run(command, cwd=cwd, env=env).returncode == 0
@@ -33,6 +43,10 @@ def frontend():
 
 
 if __name__ == "__main__":
+    problem = hooks_problem(ROOT)
+    if problem:
+        print(problem, file=sys.stderr)
+        sys.exit(1)
     selected = sys.argv[1:] or ["--backend", "--frontend"]
     results = {flag: {"--backend": backend, "--frontend": frontend}[flag]() for flag in selected}
     print("\n== summary: " + ", ".join(f"{k[2:]} {'PASS' if ok else 'FAIL'}" for k, ok in results.items()))
